@@ -54,3 +54,6 @@ variables:
   - name: amount_irr
     value: "100000"
     description: ""
+  - name: content_type
+    value: image/jpeg
+    description: ""
