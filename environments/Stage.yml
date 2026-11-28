@@ -1,59 +1,44 @@
 name: Stage
 variables:
   - name: Url
-    value: https://api-stage.dpsb.ir/mydot/api/v1
-    description: ""
+    value: https://mydot-stage-api.dpsb.ir/mydot/api/v1
   - name: access_token
     value: ""
-    description: ""
   - name: dot_id_Quote
-    value: ""
-    description: ""
+    value: f67648ee-9717-4d39-be81-9855f00019b6
   - name: Otp
     value: ""
-    description: ""
   - name: pre_auth_token
     value: ""
-    description: ""
   - name: randomMobile
     value: ""
-    description: ""
   - name: eligibility_token
-    value: Q50TDRiJeGaPtOoAcVzmnCHePW1SMhWFfgE9iaa-sWk
-    description: ""
+    value: V3EjGe15Ahy__bjVDoTWv9jmNcGj2GPL6KcZYHWMJpU
   - name: User1
     value: sazgar7
-    description: ""
   - name: Password
     value: Ahmad@123
-    description: ""
   - name: invalid_phone_number
     value: "09120000000"
-    description: ""
   - name: phone_number
     value: "09127988405"
-    description: ""
   - name: Invalid_Otp
     value: "123456"
-    description: ""
   - name: dot_id
-    value: 2d1103c8-4f92-4068-8a78-26980e793b11
-    description: ""
-  - name: message
-    value: You are not allowed to reply to this dot.
-    description: ""
-  - name: Product_id
-    value: 46a768db-444c-462c-b643-875320fb199a
-    description: ""
+    value: 29080c7d-ebc1-4cbf-93a7-87f481f09159
   - name: User2
     value: Automation
-    description: ""
   - name: Password2
     value: Kk123456
-    description: ""
   - name: amount_irr
     value: "100000"
-    description: ""
   - name: content_type
     value: image/jpeg
-    description: ""
+  - name: error_message
+    value: Invalid credentials.
+  - name: images_id
+    value: 15529b9b-41e0-48f2-9364-c31111097ba8
+  - name: Vedios_id
+    value: a1c7196d-5575-4045-ba33-afd7ee03513d
+  - name: Musics_id
+    value: 4055e6c4-39fe-4b06-a55b-a2afe36efb5c

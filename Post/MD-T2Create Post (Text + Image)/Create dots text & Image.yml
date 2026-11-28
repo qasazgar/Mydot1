@@ -47,7 +47,7 @@ http:
         "repost_of": null,
         "quote_of": null,
         "media_ids": [
-          "{{image_id}}"
+          "{{images_id}}"
         ],
         "reply_permission": "everyone"
       }
