@@ -1,0 +1,27 @@
+info:
+  name: MD-4479Successfully update all profile information
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Given the user is logged in to their MyDot account\
+    And the user navigates to the Edit Profile page\
+    When the user updates the profile header image\
+    And the user updates the profile avatar\
+    And the user enters a valid name\
+    And the user enters a valid bio within the 160-character limit\
+    And the user updates the profile poster\
+    And the user updates the profile badge\
+    And the user updates the location\
+    And the user updates the website URL\
+    And the user saves the profile changes\
+    Then the profile should be updated successfully\
+    And a success message should be displayed\
+    And all updated profile information should be saved correctly\
+    And the updated profile information should be displayed on the user's profile\
+    And the changes should persist after refreshing the page
+  type: text/markdown

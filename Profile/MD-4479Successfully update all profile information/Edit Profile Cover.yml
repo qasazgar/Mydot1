@@ -1,0 +1,128 @@
+info:
+  name: Edit Profile Cover
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{Url}}/auth/profile/header/upload/"
+  headers:
+    - name: accept
+      value: application/json, text/plain, */*
+    - name: accept-language
+      value: en-US,en;q=0.9,fa-IR;q=0.8,fa;q=0.7
+    - name: content-type
+      value: application/json
+    - name: Cookie
+      value: amplitude_idundefineddpsb.ir=eyJvcHRPdXQiOmZhbHNlLCJzZXNzaW9uSWQiOm51bGwsImxhc3RFdmVudFRpbWUiOm51bGwsImV2ZW50SWQiOjAsImlkZW50aWZ5SWQiOjAsInNlcXVlbmNlTnVtYmVyIjowfQ==; ajs_user_id=0e6ca19084243e1aec287f62ca6fc06f0a23c423675122ed14a566ecdbdbccd6; ajs_anonymous_id=130dab37-6f80-4b9c-ba67-de5cbf110eed; ajs_group_id=BEW1-OXXH-RIZ6-B6K4; csrftoken=3k2YIVzJTZczKGkMBh2gCidxfiioYZ2S; sessionid=cotzly0uqqs41ctxe3l73pjla2usdk21; amplitude_id_cf620211dc906be4ab7c92f52766759ddpsb.ir=eyJkZXZpY2VJZCI6IjQzZjhiYjExLTRjMmMtNDg4OC1iODE1LTJlOWM3Yzk3ZmM0M1IiLCJ1c2VySWQiOiIwZTZjYTE5MDg0MjQzZTFhZWMyODdmNjJjYTZmYzA2ZjBhMjNjNDIzNjc1MTIyZWQxNGE1NjZlY2RiZGJjY2Q2Iiwib3B0T3V0IjpmYWxzZSwic2Vzc2lvbklkIjoxNzkxODgwMjI2ODExLCJsYXN0RXZlbnRUaW1lIjoxNzkxODgwMjI2ODExLCJldmVudElkIjo3MCwiaWRlbnRpZnlJZCI6MjEsInNlcXVlbmNlTnVtYmVyIjo5MX0=; access_token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzkxODgyMDc5LCJpYXQiOjE3OTE4ODAyNzksImp0aSI6IjJlOTkyYTVlYjhhZDQ5OGE5NTEyZTlkZjI4YmY0OWM2IiwidXNlcl9pZCI6IjQ0MThlN2UwLTc3NTQtNDY0My1iZjM3LTVhZTcyZWEzMmZkYSIsInJlZnJlc2hfanRpIjoiYTIxNTMzMjYwMTI0NGY3YzhlOGRjNjVhZmYxOGE3MjIifQ.RTmgbfqHP7ChqKaT-at1N0RxkDHKbeHQoxYRfVjLuuzJTLAPzXeD93UidoSdoZ1qqRZ0ZDEpL2Z1c2nJWy0AAg; is_logged_in=true
+    - name: origin
+      value: https://stage.dpsb.ir
+    - name: priority
+      value: u=1, i
+    - name: referer
+      value: https://stage.dpsb.ir/
+    - name: sec-ch-ua
+      value: '"Chromium";v="154", "Google Chrome";v="154", "Not A(Brand";v="99"'
+    - name: sec-ch-ua-mobile
+      value: ?0
+    - name: sec-ch-ua-platform
+      value: '"Windows"'
+    - name: sec-fetch-dest
+      value: empty
+    - name: sec-fetch-mode
+      value: cors
+    - name: sec-fetch-site
+      value: same-site
+    - name: user-agent
+      value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36
+  body:
+    type: json
+    data: |-
+      {
+        "filename": "{{image_filename_cover}}",
+        "content_type": "{{content_type}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // ========================================
+        // Sequential Cover Image Selection
+        // ========================================
+
+        let index = Number(bru.getVar("cover_image_index") || 0);
+
+        const images = [
+          "4.jpg",
+          "5.jpg",
+          "6.jpg"
+        ];
+
+        // انتخاب عکس فعلی
+        const selectedImage = images[index % images.length];
+
+        // ذخیره نام عکس کاور برای Request Body
+        bru.setVar("image_filename_cover", selectedImage);
+
+        // ذخیره اندیس عکس بعدی
+        bru.setVar("cover_image_index", String((index + 1) % images.length));
+
+        // ========================================
+        // Console
+        // ========================================
+
+        console.log("================================");
+        console.log("🖼️ Selected Cover Image:", selectedImage);
+        console.log("🔢 Next Cover Image Index:", (index + 1) % images.length);
+        console.log("================================");
+    - type: after-response
+      code: |-
+        // ========================================
+        // Response Validation
+        // ========================================
+
+        test("Status code is 200", () => {
+          expect(res.status).to.equal(200);
+        });
+
+        test("Response time is less than 3000ms", () => {
+          expect(res.responseTime).to.be.below(3000);
+        });
+
+        // ========================================
+        // Save Cover Upload Key
+        // ========================================
+
+        let data = res.body;
+
+        if (typeof data === "string") {
+          try {
+            data = JSON.parse(data);
+          } catch (error) {
+            throw new Error("❌ Invalid JSON response");
+          }
+        }
+
+        if (!data.key) {
+          throw new Error("❌ Cover upload key not found in response");
+        }
+
+        // ذخیره کلید آپلود عکس کاور
+        bru.setVar("cover_upload_key", data.key);
+
+        // ========================================
+        // Console
+        // ========================================
+
+        console.log("================================");
+        console.log("✅ Cover Upload Key Saved:", data.key);
+        console.log("================================");
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
