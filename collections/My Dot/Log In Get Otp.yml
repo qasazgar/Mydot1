@@ -1,0 +1,63 @@
+info:
+  name: Log In Get Otp
+  type: http
+  seq: 1
+
+http:
+  method: post
+  url: "{{testbase}}/auth/superapp/login/"
+  headers:
+    - name: accept
+      value: application/json, text/plain, */*
+    - name: accept-language
+      value: en-GB,en;q=0.9,fa-IR;q=0.8,fa;q=0.7,en-US;q=0.6
+    - name: content-type
+      value: application/json
+    - name: Cookie
+      value: amplitude_idundefineddpsb.ir=eyJvcHRPdXQiOmZhbHNlLCJzZXNzaW9uSWQiOm51bGwsImxhc3RFdmVudFRpbWUiOm51bGwsImV2ZW50SWQiOjAsImlkZW50aWZ5SWQiOjAsInNlcXVlbmNlTnVtYmVyIjowfQ==; ajs_user_id=1ba47ea3bedf6b1a7fc23cf96eee7a620d27921269105b3e4baaaffd549ede33; ajs_anonymous_id=e2004dd0-2bc3-42ac-9f7e-afa3d7b06fe0; ajs_group_id=BEW1-OXXH-RIZ6-B6K4; amplitude_id_cf620211dc906be4ab7c92f52766759ddpsb.ir=eyJkZXZpY2VJZCI6ImNjMDMyZmEzLWExMWMtNGZmMC1hZmE2LThhMDE0MTg0NDAzMVIiLCJ1c2VySWQiOiIxYmE0N2VhM2JlZGY2YjFhN2ZjMjNjZjk2ZWVlN2E2MjBkMjc5MjEyNjkxMDViM2U0YmFhYWZmZDU0OWVkZTMzIiwib3B0T3V0IjpmYWxzZSwic2Vzc2lvbklkIjoxNzk1OTQ5ODg0OTg1LCJsYXN0RXZlbnRUaW1lIjoxNzk1OTUxNjY2MjI4LCJldmVudElkIjo0LCJpZGVudGlmeUlkIjozLCJzZXF1ZW5jZU51bWJlciI6N30=
+    - name: origin
+      value: https://mydot-stage.dpsb.ir
+    - name: priority
+      value: u=1, i
+    - name: referer
+      value: https://mydot-stage.dpsb.ir/
+    - name: sec-ch-ua
+      value: '"Not-A.Brand";v="99", "Google Chrome";v="157", "Chromium";v="157"'
+    - name: sec-ch-ua-mobile
+      value: ?0
+    - name: sec-ch-ua-platform
+      value: '"Windows"'
+    - name: sec-fetch-dest
+      value: empty
+    - name: sec-fetch-mode
+      value: cors
+    - name: sec-fetch-site
+      value: same-site
+    - name: user-agent
+      value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36
+    - name: x-platform
+      value: web
+  body:
+    type: json
+    data: |-
+      {
+        "phone_number": "+989120244318"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        var body = res.getBody();
+
+        bru.setVar("pre_auth_token", body.pre_auth_token);
+        bru.setVar("mfa_method", body.mfa_method);
+        bru.setVar("otp", body.otp);
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

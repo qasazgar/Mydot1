@@ -1,0 +1,125 @@
+info:
+  name: edit commerce
+  type: http
+  seq: 5
+
+http:
+  method: patch
+  url: "{{testbase}}/commerce/220c100e-22d5-4b9e-b721-5a89bbf0dd30/"
+  headers:
+    - name: accept
+      value: application/json, text/plain, */*
+    - name: accept-language
+      value: en-GB,en;q=0.9,fa-IR;q=0.8,fa;q=0.7,en-US;q=0.6
+    - name: content-type
+      value: application/json
+    - name: Cookie
+      value: ""
+    - name: origin
+      value: https://mydot-stage.dpsb.ir
+    - name: priority
+      value: u=1, i
+    - name: referer
+      value: https://mydot-stage.dpsb.ir/
+    - name: sec-ch-ua
+      value: '"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"'
+    - name: sec-ch-ua-mobile
+      value: ?0
+    - name: sec-ch-ua-platform
+      value: '"Windows"'
+    - name: sec-fetch-dest
+      value: empty
+    - name: sec-fetch-mode
+      value: cors
+    - name: sec-fetch-site
+      value: same-site
+    - name: user-agent
+      value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+    - name: x-platform
+      value: web
+  body:
+    type: json
+    data: |-
+      {
+        "title": "{{commerce_title}}",
+        "kind": "physical",
+        "content": "{{content_commerce}}",
+        "price_type": "fixed",
+        "price": {{commerce_price}},
+        "price_doto": {{commerce_price_doto}},
+        "stock": {{stock}},
+        "category_id": "737d3a39-90e1-47ba-b0e3-aa8071195318"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // ۱. عنوان و توضیحات رندوم محصول
+        const titles = [
+          "عطر ادکلن مردانه کلاسیک",
+          "قمقمه ورزشی دوجداره استیل",
+          "کیت کامل لباس فوتبال",
+          "کرم مرطوب‌کننده دست و صورت",
+          "ساعت هوشمند ضدآب اسپرت",
+          "هدفون بی‌سیم نویز کنسلینگ",
+          "کوله‌پشتی مسافرتی ضدسرقت",
+          "کفش پیاده‌روی طبی مردانه",
+          "ست لوازم آرایشی روزانه",
+          "ماگ سرامیکی درب‌دار فانتزی",
+          "پاوربانک فست شارژ بیست‌هزاری",
+          "عینک آفتابی پلاریزه اصل"
+        ];
+
+        const descriptions = [
+          "کیفیت عالی با ضمانت",
+          "مناسب برای استفاده روزمره",
+          "طراحی شیک و بادوام",
+          "ارسال سریع به سراسر",
+          "قیمت مناسب و به‌صرفه",
+          "ساخته‌شده از بهترین متریال",
+          "انتخابی عالی برای هدیه",
+          "سبک، مقاوم و کاربردی",
+          "دارای بسته‌بندی ایمن و زیبا",
+          "پرطرفدار و پرفروش‌ترین مدل",
+          "سازگار با انواع سلیقه‌ها",
+          "تضمین اصالت و سلامت"
+        ];
+
+        const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+        const randomDesc = descriptions[Math.floor(Math.random() * descriptions.length)];
+
+        bru.setVar("commerce_title", randomTitle);
+        bru.setVar("content_commerce", randomDesc);
+
+        // ۲. تولید رندوم price یا price_doto
+        const useDoto = Math.random() < 0.5;
+        let price = null;
+        let priceDoto = null;
+
+        if (useDoto) {
+          priceDoto = Number((Math.random() * 99.9 + 0.1).toFixed(1));
+        } else {
+          price = Math.floor(Math.random() * (50000000 - 10000 + 1)) + 10000;
+        }
+
+        bru.setVar("commerce_price", price);
+        bru.setVar("commerce_price_doto", priceDoto);
+
+        // ۳. تولید رندوم stock بین 1 تا 5000
+        const stock = Math.floor(Math.random() * 5000) + 1;
+        bru.setVar("stock", stock);
+
+        // ۴. لاگ خروجی‌ها در کنسول
+        console.log("commerce_title:", randomTitle);
+        console.log("content_commerce:", randomDesc);
+        console.log("price:", price, "| price_doto:", priceDoto);
+        console.log("stock:", stock);
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
