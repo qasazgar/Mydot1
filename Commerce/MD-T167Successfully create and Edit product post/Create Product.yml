@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: https://api-stage.dpsb.ir/mydot/api/v1/commerce/
+  url: "{{Url}}/commerce/"
   headers:
     - name: accept
       value: application/json, text/plain, */*
@@ -46,15 +46,15 @@ http:
         "title": "{{product_title}}",
         "kind": "physical",
         "media_ids": [
-          "7b84b8aa-c959-47f7-95cf-a6ae70ebf6eb",
-          "ff52d686-46f3-4b19-b7cf-0ebbe1aabf83"
+          "954a3c0c-37bc-411a-a8f8-cc1b7413227e",
+          "bc9abac2-a56e-4897-9542-3bbd46e1081f"
         ],
         "content": "{{product_content}}",
         "price_type": "fixed",
         "price": {{product_price}},
         "price_doto": null,
         "stock": {{product_stock}},
-        "category_id": "841b853c-dac0-4120-8015-d3a07bb815b7"
+        "category_id": "0f219af9-e1f3-492a-bc52-eafa0116472b"
       }
   auth: inherit
 
