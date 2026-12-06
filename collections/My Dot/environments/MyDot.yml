@@ -1,5 +1,0 @@
-name: MyDot
-variables:
-  - name: testbase
-    value: https://mydot-stage-api.dpsb.ir/mydot/api/v1
-    description: ""
