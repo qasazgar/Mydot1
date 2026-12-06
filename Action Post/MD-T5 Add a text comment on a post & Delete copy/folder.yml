@@ -1,0 +1,19 @@
+info:
+  name: MD-T5 Add a text comment on a post & Delete copy
+  type: folder
+  seq: 10
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 11 آذر 1405 چک شد تغییرات اعمال شد و درست کار کرد "
+  auth: inherit
+
+docs:
+  content: |-
+    Given the user is viewing a post \
+    When the user writes a comment \
+    And submits it \
+    Then the comment should be visible under the post
+  type: text/markdown
