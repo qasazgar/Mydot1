@@ -12,8 +12,6 @@ variables:
     value: ""
   - name: randomMobile
     value: ""
-  - name: eligibility_token
-    value: daBMqhBNuk28DiFAGA69Ox7NYmYlizPY6Oopz-KQ2Yo
   - name: User1
     value: sazgar7
   - name: Password
@@ -44,3 +42,5 @@ variables:
     value: You are not allowed to reply to this dot.
   - name: Product_id
     value: 58b653be-1421-4167-ac5f-9a0869912aed
+  - name: eligibility_token
+    value: dzG34DLGfTFmeOJ_5pCE6UfPnYN2Ubsk3gyqUGzfbZU

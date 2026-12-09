@@ -1,7 +1,7 @@
 info:
   name: MD-T15Successfully report another user's post through the post menu
   type: folder
-  seq: 9
+  seq: 10
 
 request:
   headers:

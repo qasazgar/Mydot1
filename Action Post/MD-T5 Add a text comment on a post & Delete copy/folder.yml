@@ -1,7 +1,7 @@
 info:
   name: MD-T5 Add a text comment on a post & Delete copy
   type: folder
-  seq: 10
+  seq: 11
 
 request:
   headers:

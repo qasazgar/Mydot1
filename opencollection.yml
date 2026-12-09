@@ -17,7 +17,7 @@ config:
 request:
   variables:
     - name: media_id
-      value: ee2bfe38-6b13-486f-b123-39374ac6b9ca
+      value: 3f219cc7-ace2-453c-b312-73316828d647
 bundled: false
 extensions:
   bruno:
