@@ -1,0 +1,11 @@
+info:
+  name: MD-T47 Invalid cellphone
+  type: folder
+  seq: 6
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 16 آذر 1405 ایجاد و تست شد  "
+  auth: inherit

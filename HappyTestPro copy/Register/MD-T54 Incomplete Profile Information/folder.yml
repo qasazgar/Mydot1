@@ -1,0 +1,11 @@
+info:
+  name: MD-T54 Incomplete Profile Information
+  type: folder
+  seq: 7
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 16 آذر 1405 ایجاد و تست شد  "
+  auth: inherit

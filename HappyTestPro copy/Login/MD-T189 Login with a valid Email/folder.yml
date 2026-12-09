@@ -1,0 +1,11 @@
+info:
+  name: MD-T189 Login with a valid Email
+  type: folder
+  seq: 8
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 16 آذر 1405 ایجاد و تست شد  "
+  auth: inherit

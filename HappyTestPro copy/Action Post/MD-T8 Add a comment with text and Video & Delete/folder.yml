@@ -1,0 +1,19 @@
+info:
+  name: "MD-T8 Add a comment with text and Video & Delete "
+  type: folder
+  seq: 8
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 15 آذر 1405 ایجاد و تست شد  "
+  auth: inherit
+
+docs:
+  content: |-
+    Given the user is viewing a post \
+    When the user writes a comment \
+    And submits it \
+    Then the comment should be visible under the post
+  type: text/markdown

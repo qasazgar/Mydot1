@@ -1,0 +1,70 @@
+info:
+  name: Upload Video
+  type: http
+  seq: 2
+
+http:
+  method: post
+  url: https://mydot-stage-api.dpsb.ir/mydot/api/v1/media/presign/
+  headers:
+    - name: accept
+      value: application/json, text/plain, */*
+    - name: accept-language
+      value: en-GB,en;q=0.9,fa-IR;q=0.8,fa;q=0.7,en-US;q=0.6
+    - name: content-type
+      value: application/json
+    - name: Cookie
+      value: csrftoken=TAj9DWvOFcDuxKsQcQ928Zn34R8qUaIT; amplitude_idundefineddpsb.ir=eyJvcHRPdXQiOmZhbHNlLCJzZXNzaW9uSWQiOm51bGwsImxhc3RFdmVudFRpbWUiOm51bGwsImV2ZW50SWQiOjAsImlkZW50aWZ5SWQiOjAsInNlcXVlbmNlTnVtYmVyIjowfQ==; cockpit_lang=fa; ajs_user_id=1ba47ea3bedf6b1a7fc23cf96eee7a620d27921269105b3e4baaaffd549ede33; ajs_anonymous_id=a9b16dd1-ae49-4d0e-806e-58628950e774; ajs_group_id=BEW1-OXXH-RIZ6-B6K4; amplitude_id_cf620211dc906be4ab7c92f52766759ddpsb.ir=eyJkZXZpY2VJZCI6IjczMzM2ZGM0LTMxY2MtNGQ2OC1iMzg5LWFhZWVhNDBlOTI0NlIiLCJ1c2VySWQiOiIxYmE0N2VhM2JlZGY2YjFhN2ZjMjNjZjk2ZWVlN2E2MjBkMjc5MjEyNjkxMDViM2U0YmFhYWZmZDU0OWVkZTMzIiwib3B0T3V0IjpmYWxzZSwic2Vzc2lvbklkIjoxNzk2NjQ1ODI3ODMwLCJsYXN0RXZlbnRUaW1lIjoxNzk2NjQ3MzM0NDYzLCJldmVudElkIjoxMDIsImlkZW50aWZ5SWQiOjIwLCJzZXF1ZW5jZU51bWJlciI6MTIyfQ==; is_logged_in=true; access_token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NjQ5OTYyLCJpYXQiOjE3OTY2NDc1NzcsImp0aSI6ImFkNjYwOWQ2YTMzNDQzNDNiNWEyOTQyNDQwNmJkNTlmIiwidXNlcl9pZCI6IjEyMzIyYTRlLWI1NWEtNGI5OS05Mzc5LTkyYjU2NTNkYjc5NyIsInJlZnJlc2hfanRpIjoiYWM3ZTYyMzBmYzUyNDhlY2I2MmEwZTQ2YzgzNWU4YjcifQ.wciP4PlJXteyfyy11T9rJWymntwsgNEMaNs_KNZXHRqsPZLB5xKS4jEGpeHIt9WZQg48JQV8DpEw7tzkR6twYQ
+    - name: origin
+      value: https://mydot-stage.dpsb.ir
+    - name: priority
+      value: u=1, i
+    - name: referer
+      value: https://mydot-stage.dpsb.ir/
+    - name: sec-ch-ua
+      value: '"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"'
+    - name: sec-ch-ua-mobile
+      value: ?0
+    - name: sec-ch-ua-platform
+      value: '"Windows"'
+    - name: sec-fetch-dest
+      value: empty
+    - name: sec-fetch-mode
+      value: cors
+    - name: sec-fetch-site
+      value: same-site
+    - name: user-agent
+      value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+    - name: x-platform
+      value: web
+  body:
+    type: json
+    data: |-
+      {
+        "file_name": "ScreenRecording_11-21-2026 12-00-26_1.mp4",
+        "mime_type": "video/mp4",
+        "media_type": "video",
+        "size": 11832218
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        tests :{
+          test("Status code should be 201", function() {
+            expect(res.status).to.equal(201);
+          });
+
+          test("Response time should be less than 1000 ms", function() {
+            expect(res.responseTime).to.be.lessThan(1000);
+          });
+        }
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

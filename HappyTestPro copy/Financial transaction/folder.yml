@@ -1,0 +1,11 @@
+info:
+  name: Financial transaction
+  type: folder
+  seq: 7
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 14 آذر 1405 چک شد به علت باگ در ولت fail شد  "
+  auth: inherit
