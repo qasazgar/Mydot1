@@ -1,0 +1,11 @@
+info:
+  name: MD-T51Duplicate Email
+  type: folder
+  seq: 4
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 9 آذر 1405 چک شد و درست کار کرد "
+  auth: inherit

@@ -1,0 +1,11 @@
+info:
+  name: MD-T15Successfully report another user's post through the post menu
+  type: folder
+  seq: 9
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 11 آذر 1405 چک شد تغییرات اعمال شد و درست کار کرد "
+  auth: inherit

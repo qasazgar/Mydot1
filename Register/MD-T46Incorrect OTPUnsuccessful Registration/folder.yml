@@ -1,0 +1,11 @@
+info:
+  name: MD-T46Incorrect OTPUnsuccessful Registration
+  type: folder
+  seq: 5
+
+request:
+  headers:
+    - name: ""
+      value: ""
+      description: "در تاریخ 9 آذر 1405 چک شد و درست کار کرد "
+  auth: inherit

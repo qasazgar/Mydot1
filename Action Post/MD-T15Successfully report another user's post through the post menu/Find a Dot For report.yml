@@ -1,0 +1,66 @@
+info:
+  name: Find a Dot For report
+  type: http
+  seq: 2
+
+http:
+  method: get
+  url: "{{Url}}/feed/suggestions/timeline/?page_size=30"
+  headers:
+    - name: accept
+      value: application/json, text/plain, */*
+    - name: accept-language
+      value: en-GB,en;q=0.9,fa-IR;q=0.8,fa;q=0.7,en-US;q=0.6
+    - name: Cookie
+      value: amplitude_idundefineddpsb.ir=eyJvcHRPdXQiOmZhbHNlLCJzZXNzaW9uSWQiOm51bGwsImxhc3RFdmVudFRpbWUiOm51bGwsImV2ZW50SWQiOjAsImlkZW50aWZ5SWQiOjAsInNlcXVlbmNlTnVtYmVyIjowfQ==; ajs_user_id=1ba47ea3bedf6b1a7fc23cf96eee7a620d27921269105b3e4baaaffd549ede33; ajs_anonymous_id=e2004dd0-2bc3-42ac-9f7e-afa3d7b06fe0; ajs_group_id=BEW1-OXXH-RIZ6-B6K4; csrftoken=K7Of57vPxjFzdPFgOKB5s3M3GCSTHwlH; sessionid=bvo9ul3gn9ag0z18w2ezwa13j6sn3878; cockpit_lang=en; is_logged_in=true; amplitude_id_cf620211dc906be4ab7c92f52766759ddpsb.ir=eyJkZXZpY2VJZCI6ImNjMDMyZmEzLWExMWMtNGZmMC1hZmE2LThhMDE0MTg0NDAzMVIiLCJ1c2VySWQiOiIxYmE0N2VhM2JlZGY2YjFhN2ZjMjNjZjk2ZWVlN2E2MjBkMjc5MjEyNjkxMDViM2U0YmFhYWZmZDU0OWVkZTMzIiwib3B0T3V0IjpmYWxzZSwic2Vzc2lvbklkIjoxNzk2MTk4Njg0ODM4LCJsYXN0RXZlbnRUaW1lIjoxNzk2MjAyMzg3NTI4LCJldmVudElkIjo4MSwiaWRlbnRpZnlJZCI6MzcsInNlcXVlbmNlTnVtYmVyIjoxMTh9; access_token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MjA0Mjg4LCJpYXQiOjE3OTYwNDExNTIsImp0aSI6ImI2YmQ1YjE0YzlmMTRmYTA5OWE0NmVlOWY4NWFhM2RmIiwidXNlcl9pZCI6IjNkMmMyNzY2LTU0ZjctNDliZS05ODI4LWI3NDhjNWY0ZjdlMCIsInJlZnJlc2hfanRpIjoiOGFkNWIxODk5MGQ5NDYxMjliMzZlMDBmZTQ4NDA3MDMifQ._ODwdMKycBzYchMsDcbscwLLg_8gnI6jDjTCqhtHeGuwtQOxbu-lwSstN3_1yYIuhCTvVzRLDG7jqNo4-8UghQ
+    - name: origin
+      value: https://mydot-stage.dpsb.ir
+    - name: priority
+      value: u=1, i
+    - name: referer
+      value: https://mydot-stage.dpsb.ir/
+    - name: sec-ch-ua
+      value: '"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"'
+    - name: sec-ch-ua-mobile
+      value: ?0
+    - name: sec-ch-ua-platform
+      value: '"Windows"'
+    - name: sec-fetch-dest
+      value: empty
+    - name: sec-fetch-mode
+      value: cors
+    - name: sec-fetch-site
+      value: same-site
+    - name: user-agent
+      value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+    - name: x-platform
+      value: mweb
+  params:
+    - name: page_size
+      value: "30"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const data = res.getBody();
+        const items = (data?.results || []).filter(item => item?.dot?.id);
+
+        if (items.length > 0) {
+          const randomItem = items[Math.floor(Math.random() * items.length)];
+          const dotId = randomItem.dot.id;
+
+          bru.setVar("dot_id", dotId);
+          console.log("Saved dot_id:", dotId);
+        } else {
+          console.log("No dot id found in results.");
+        }
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
