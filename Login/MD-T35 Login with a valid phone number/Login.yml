@@ -1,5 +1,5 @@
 info:
-  name: Login copy
+  name: Login
   type: http
   seq: 1
 
@@ -43,18 +43,13 @@ http:
     type: json
     data: |-
       {
-        "identifier": "sazgar55",
+        "identifier": "+989127988455",
         "password": "Ahmad@123"
       }
   auth: inherit
 
 runtime:
   scripts:
-    - type: after-response
-      code: |-
-        const message = res.getBody().message;
-
-        bru.setVar("error_message", message);
     - type: tests
       code: |-
         tests :{
