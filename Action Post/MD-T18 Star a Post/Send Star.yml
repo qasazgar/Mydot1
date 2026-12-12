@@ -1,0 +1,70 @@
+info:
+  name: Send Star
+  type: http
+  seq: 2
+
+http:
+  method: post
+  url: https://mydot-stage-api.dpsb.ir/mydot/api/v1/reward/donate/post/
+  headers:
+    - name: accept
+      value: application/json, text/plain, */*
+    - name: accept-language
+      value: en-GB,en;q=0.9,fa-IR;q=0.8,fa;q=0.7,en-US;q=0.6
+    - name: content-type
+      value: application/json
+    - name: Cookie
+      value: amplitude_idundefineddpsb.ir=eyJvcHRPdXQiOmZhbHNlLCJzZXNzaW9uSWQiOm51bGwsImxhc3RFdmVudFRpbWUiOm51bGwsImV2ZW50SWQiOjAsImlkZW50aWZ5SWQiOjAsInNlcXVlbmNlTnVtYmVyIjowfQ==; ajs_user_id=1ba47ea3bedf6b1a7fc23cf96eee7a620d27921269105b3e4baaaffd549ede33; ajs_anonymous_id=a9b16dd1-ae49-4d0e-806e-58628950e774; ajs_group_id=BEW1-OXXH-RIZ6-B6K4; csrftoken=iQq1brmBS9EErqaT0uR8EzlmTB53lYRC; sessionid=9mw8utkao47c0cifmzlc716thzqdesav; cockpit_lang=en; amplitude_id_cf620211dc906be4ab7c92f52766759ddpsb.ir=eyJkZXZpY2VJZCI6IjczMzM2ZGM0LTMxY2MtNGQ2OC1iMzg5LWFhZWVhNDBlOTI0NlIiLCJ1c2VySWQiOiIxYmE0N2VhM2JlZGY2YjFhN2ZjMjNjZjk2ZWVlN2E2MjBkMjc5MjEyNjkxMDViM2U0YmFhYWZmZDU0OWVkZTMzIiwib3B0T3V0IjpmYWxzZSwic2Vzc2lvbklkIjoxNzk3MDY0Njk0MDQzLCJsYXN0RXZlbnRUaW1lIjoxNzk3MDY0Njk0MDQ1LCJldmVudElkIjoxNDgsImlkZW50aWZ5SWQiOjI2LCJzZXF1ZW5jZU51bWJlciI6MTc0fQ==; is_logged_in=true; access_token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDc0OTI1LCJpYXQiOjE3OTcwNjUzOTEsImp0aSI6ImQ5MDFkNWQyMTdhYzRiMDE4MjVmYWU0ZjcwOGM0MjRmIiwidXNlcl9pZCI6IjEyMzIyYTRlLWI1NWEtNGI5OS05Mzc5LTkyYjU2NTNkYjc5NyIsInJlZnJlc2hfanRpIjoiYzc5YmQyZGIzNDYxNDBkODliMjIwZjFlNDgxZDA5NDcifQ.OTEzb4ITMY8HvQSZnvXlfhSgzxGPWn0179-z8nYJQKPKlLDkOzKnTmml3NCXs5DOGdopVH9ce8tWYqXhNSohxw
+    - name: origin
+      value: https://mydot-stage.dpsb.ir
+    - name: priority
+      value: u=1, i
+    - name: referer
+      value: https://mydot-stage.dpsb.ir/
+    - name: sec-ch-ua
+      value: '"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"'
+    - name: sec-ch-ua-mobile
+      value: ?0
+    - name: sec-ch-ua-platform
+      value: '"Windows"'
+    - name: sec-fetch-dest
+      value: empty
+    - name: sec-fetch-mode
+      value: cors
+    - name: sec-fetch-site
+      value: same-site
+    - name: user-agent
+      value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+    - name: x-platform
+      value: web
+  body:
+    type: json
+    data: |-
+      {
+        "to_user": "{{user_id_star}}",
+        "value": 1,
+        "post": "{{dot_id}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        tests :{
+          test("Status code should be 201", function() {
+            expect(res.status).to.equal(201);
+
+          });
+
+          test("Response time should be less than 500 ms", function() {
+            expect(res.responseTime).to.be.lessThan(500);
+          });
+        }
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
