@@ -78,6 +78,14 @@ pipeline {
                         [
                             name: 'MD-T19Enable SMS Two-Factor Authentication successfully',
                             report: 'md-t19'
+                        ],
+                        [
+                            name: 'MD-T189 Login with a valid Email',
+                            report: 'md-t189'
+                        ],
+                        [
+                            name: 'MD-T35 Login with a valid phone number',
+                            report: 'md-t35'
                         ]
                     ]
 
@@ -132,6 +140,22 @@ pipeline {
                         [
                             name: 'MD-T46Incorrect OTPUnsuccessful Registration',
                             report: 'md-t46'
+                        ],
+                        [
+                            name: 'MD-T47 Invalid cellphone',
+                            report: 'md-t47'
+                        ],
+                        [
+                            name: 'MD-T49 Weak Password Validation',
+                            report: 'md-t49'
+                        ],
+                        [
+                            name: 'MD-T50 Password Mismatch',
+                            report: 'md-t50'
+                        ],
+                        [
+                            name: 'MD-T54 Incomplete Profile Information',
+                            report: 'md-t54'
                         ]
                     ]
 
@@ -259,18 +283,23 @@ pipeline {
                 script {
 
                     def scenarios = [
-                        'MD-T4Like & Dislike a post',
-                        'MD-T5 Add a text comment on a post & Delete',
-                        'MD-T10Repost a post',
-                        'MD-T11Repost -Quote a post',
-                        'MD-T185Successfully bookmark a post',
-                        'MD-T16Mute& un Mute a user from post menu',
-                        'MD-T14Block a user and then unblock the same user'
+                        [name: 'MD-T4Like & Dislike a post', report: 'md-t4'],
+                        [name: 'MD-T5 Add a text comment on a post & Delete', report: 'md-t5'],
+                        [name: 'MD-T5 Add a text comment on a post & Delete copy', report: 'md-t5-copy'],
+                        [name: 'MD-T7 Add a comment with text and image & Delete', report: 'md-t7'],
+                        [name: 'MD-T8 Add a comment with text and Video & Delete', report: 'md-t8'],
+                        [name: 'MD-T10Repost a post', report: 'md-t10'],
+                        [name: 'MD-T11Repost -Quote a post', report: 'md-t11'],
+                        [name: 'MD-T14Block a user and then unblock the same user', report: 'md-t14'],
+                        [name: 'MD-T15Successfully report another user's post through the post menu', report: 'md-t15'],
+                        [name: 'MD-T16Mute& un Mute a user from post menu', report: 'md-t16'],
+                        [name: 'MD-T18 Star a Post', report: 'md-t18'],
+                        [name: 'MD-T185Successfully bookmark a post', report: 'md-t185']
                     ]
 
                     for (scenario in scenarios) {
 
-                        stage("Run ${scenario}") {
+                        stage("Run ${scenario.report.toUpperCase()}") {
 
                             catchError(
                                 buildResult: 'FAILURE',
@@ -279,13 +308,13 @@ pipeline {
 
                                 sh """
                                     echo "======================================"
-                                    echo " Running: ${scenario}"
+                                    echo " Running: ${scenario.name}"
                                     echo "======================================"
 
-                                    bru run "Action Post/${scenario}" --env Stage
+                                    bru run "Action Post/${scenario.name}" --env Stage --reporter-junit "reports/${scenario.report}-junit.xml" --reporter-html "reports/${scenario.report}-report.html"
 
                                     echo "======================================"
-                                    echo " Completed: ${scenario}"
+                                    echo " Completed: ${scenario.name}"
                                     echo "======================================"
                                 """
                             }
@@ -315,6 +344,9 @@ pipeline {
                         ],[
                             name: "MD-T89Create a post with text and image and allow replies only from mentioned users",
                             report:'md-t89'
+                        ],[
+                            name: 'MD-T9 Validate maximum character limit in post',
+                            report: 'md-t9'
                         ]
                      
                     ]
@@ -373,6 +405,68 @@ pipeline {
                                     echo "======================================"
 
                                     bru run "Commerce/${scenario.name}" --env Stage --reporter-junit "reports/${scenario.report}-junit.xml" --reporter-html "reports/${scenario.report}-report.html"
+
+                                    echo "======================================"
+                                    echo " Completed: ${scenario.name}"
+                                    echo "======================================"
+                                """
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Run Financial Transaction Scenarios') {
+            steps {
+                script {
+                    def scenarios = [
+                        [
+                            name: 'MD-4431Successfully transfer Rial from one user wallet to another',
+                            report: 'md-4431'
+                        ]
+                    ]
+
+                    for (scenario in scenarios) {
+                        stage("Run ${scenario.report.toUpperCase()}") {
+                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                                sh """
+                                    echo "======================================"
+                                    echo " Running: ${scenario.name}"
+                                    echo "======================================"
+
+                                    bru run "Financial transaction/${scenario.name}" --env Stage --reporter-junit "reports/${scenario.report}-junit.xml" --reporter-html "reports/${scenario.report}-report.html"
+
+                                    echo "======================================"
+                                    echo " Completed: ${scenario.name}"
+                                    echo "======================================"
+                                """
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Run Profile Scenarios') {
+            steps {
+                script {
+                    def scenarios = [
+                        [
+                            name: 'MD-4479Successfully update all profile information',
+                            report: 'md-4479'
+                        ]
+                    ]
+
+                    for (scenario in scenarios) {
+                        stage("Run ${scenario.report.toUpperCase()}") {
+                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                                sh """
+                                    echo "======================================"
+                                    echo " Running: ${scenario.name}"
+                                    echo "======================================"
+
+                                    bru run "Profile/${scenario.name}" --env Stage --reporter-junit "reports/${scenario.report}-junit.xml" --reporter-html "reports/${scenario.report}-report.html"
 
                                     echo "======================================"
                                     echo " Completed: ${scenario.name}"
