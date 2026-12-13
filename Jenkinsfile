@@ -291,7 +291,7 @@ pipeline {
                         [name: 'MD-T10Repost a post', report: 'md-t10'],
                         [name: 'MD-T11Repost -Quote a post', report: 'md-t11'],
                         [name: 'MD-T14Block a user and then unblock the same user', report: 'md-t14'],
-                        [name: 'MD-T15Successfully report another user's post through the post menu', report: 'md-t15'],
+                        [name: "MD-T15Successfully report another user's post through the post menu", report: 'md-t15'],
                         [name: 'MD-T16Mute& un Mute a user from post menu', report: 'md-t16'],
                         [name: 'MD-T18 Star a Post', report: 'md-t18'],
                         [name: 'MD-T185Successfully bookmark a post', report: 'md-t185']
