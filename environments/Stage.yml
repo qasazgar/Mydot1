@@ -2,73 +2,49 @@ name: Stage
 variables:
   - name: Url
     value: https://mydot-stage-api.dpsb.ir/mydot/api/v1
-    description: ""
   - name: access_token
     value: ""
-    description: ""
   - name: dot_id_Quote
     value: b31b9a3e-9a75-4416-af52-c361f27ba985
-    description: ""
   - name: Otp
     value: ""
-    description: ""
   - name: pre_auth_token
     value: ""
-    description: ""
   - name: randomMobile
     value: ""
-    description: ""
   - name: User1
     value: sazgar7
-    description: ""
   - name: Password
     value: Ahmad@123
-    description: ""
   - name: invalid_phone_number
     value: "09120000000"
-    description: ""
   - name: phone_number
     value: "09127988405"
-    description: ""
   - name: Invalid_Otp
     value: "123456"
-    description: ""
   - name: dot_id
     value: 977929d4-ca48-4417-955e-8fd15b7591d5
-    description: ""
   - name: User2
     value: Automation
-    description: ""
   - name: Password2
     value: Kk123456
-    description: ""
   - name: amount_irr
     value: "100000"
-    description: ""
   - name: content_type
     value: image/jpeg
-    description: ""
   - name: images_id
     value: 15529b9b-41e0-48f2-9364-c31111097ba8
-    description: ""
   - name: Vedios_id
     value: a1c7196d-5575-4045-ba33-afd7ee03513d
-    description: ""
   - name: Musics_id
     value: 4055e6c4-39fe-4b06-a55b-a2afe36efb5c
-    description: ""
   - name: message
     value: You are not allowed to reply to this dot.
-    description: ""
   - name: Product_id
     value: 39ee558a-a5ff-4ac4-b2cb-9246c8ad3ad8
-    description: ""
   - name: eligibility_token
     value: UNWshLBS-VB1HCkIqpPG9GLaRPK4xoasU2Rce0O83Ew
-    description: ""
   - name: user_id_star
     value: 12322a4e-b55a-4b99-9379-92b5653db797
-    description: ""
   - name: phone_number_2
     value: "09120244318"
-    description: ""
