@@ -39,7 +39,7 @@ http:
     type: json
     data: |-
       {
-        "phone_number": "{{phone_number}}"
+        "phone_number": "{{phone_number_2}}"
       }
   auth: inherit
 

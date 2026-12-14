@@ -49,6 +49,8 @@ http:
 
 runtime:
   scripts:
+    - type: before-request
+      code: console.log("dot_id used by Star:", bru.getVar("dot_id"));
     - type: tests
       code: |-
         tests :{

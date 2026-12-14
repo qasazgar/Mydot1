@@ -7,7 +7,7 @@ variables:
     value: ""
     description: ""
   - name: dot_id_Quote
-    value: 33411e7b-c845-409a-bf3e-c5efbce35961
+    value: b31b9a3e-9a75-4416-af52-c361f27ba985
     description: ""
   - name: Otp
     value: ""
@@ -34,7 +34,7 @@ variables:
     value: "123456"
     description: ""
   - name: dot_id
-    value: fd19362f-ca24-4bb1-8a31-132a043b0ad9
+    value: 977929d4-ca48-4417-955e-8fd15b7591d5
     description: ""
   - name: User2
     value: Automation
@@ -61,11 +61,14 @@ variables:
     value: You are not allowed to reply to this dot.
     description: ""
   - name: Product_id
-    value: 58b653be-1421-4167-ac5f-9a0869912aed
+    value: 39ee558a-a5ff-4ac4-b2cb-9246c8ad3ad8
     description: ""
   - name: eligibility_token
-    value: dzG34DLGfTFmeOJ_5pCE6UfPnYN2Ubsk3gyqUGzfbZU
+    value: UNWshLBS-VB1HCkIqpPG9GLaRPK4xoasU2Rce0O83Ew
     description: ""
   - name: user_id_star
     value: 12322a4e-b55a-4b99-9379-92b5653db797
+    description: ""
+  - name: phone_number_2
+    value: "09120244318"
     description: ""

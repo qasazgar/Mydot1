@@ -58,8 +58,8 @@ runtime:
     - type: after-response
       code: |-
         const dotId = res.body.id;
-
-        bru.setEnvVar("dot_id", dotId);
+        bru.setVar("dot_id", String(dotId));
+        console.log("Saved dot_id:", bru.getVar("dot_id"));
     - type: tests
       code: |-
         tests :{
